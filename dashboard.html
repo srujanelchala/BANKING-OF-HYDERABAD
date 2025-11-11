@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Management System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>🏦 Bank of Hyderabad</h2>
+            </div>
+            <div class="nav-menu">
+                <span class="user-info" id="userInfo"></span>
+                <div class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                    <span class="theme-toggle-icon sun">☀️</span>
+                    <span class="theme-toggle-icon moon">🌙</span>
+                    <div class="theme-toggle-slider"></div>
+                </div>
+                <button class="btn btn-secondary" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="menu-item active" data-page="overview">📊 Overview</a></li>
+                <li><a href="#" class="menu-item" data-page="accounts">💳 Accounts</a></li>
+                <li><a href="#" class="menu-item" data-page="transactions">💸 Transactions</a></li>
+                <li><a href="#" class="menu-item" data-page="transfer">🔄 Transfer</a></li>
+                <li><a href="#" class="menu-item" data-page="deposit">💰 Deposit</a></li>
+                <li><a href="#" class="menu-item" data-page="withdraw">💵 Withdraw</a></li>
+                <li><a href="#" class="menu-item" data-page="profile">👤 Profile</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!-- Overview Page -->
+            <div class="page active" id="overview-page">
+                <h1>Dashboard Overview</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <h3>Total Balance</h3>
+                            <p class="stat-value" id="totalBalance">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💳</div>
+                        <div class="stat-info">
+                            <h3>Accounts</h3>
+                            <p class="stat-value" id="accountCount">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <h3>This Month</h3>
+                            <p class="stat-value" id="monthTransactions">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">🔄</div>
+                        <div class="stat-info">
+                            <h3>Recent Activity</h3>
+                            <p class="stat-value" id="recentActivity">Active</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-transactions">
+                    <h2>Recent Transactions</h2>
+                    <div id="recentTransactionsList" class="transactions-list"></div>
+                </div>
+            </div>
+
+            <!-- Accounts Page -->
+            <div class="page" id="accounts-page">
+                <div class="page-header">
+                    <h1>My Accounts</h1>
+                    <button class="btn btn-primary" id="createAccountBtn">+ Create Account</button>
+                </div>
+                <div id="accountsList" class="accounts-grid"></div>
+            </div>
+
+            <!-- Transactions Page -->
+            <div class="page" id="transactions-page">
+                <div class="page-header">
+                    <h1>All Transactions</h1>
+                    <div class="filter-group">
+                        <select id="transactionFilter" class="filter-select">
+                            <option value="all">All Transactions</option>
+                            <option value="deposit">Deposits</option>
+                            <option value="withdraw">Withdrawals</option>
+                            <option value="transfer">Transfers</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="allTransactionsList" class="transactions-list"></div>
+            </div>
+
+            <!-- Transfer Page -->
+            <div class="page" id="transfer-page">
+                <h1>Transfer Money</h1>
+                <div class="form-card">
+                    <form id="transferForm">
+                        <div class="form-group">
+                            <label for="fromAccount">From Account</label>
+                            <select id="fromAccount" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="toAccount">To Account</label>
+                            <select id="toAccount" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="transferAmount">Amount</label>
+                            <input type="number" id="transferAmount" required min="0.01" step="0.01" placeholder="Enter amount">
+                        </div>
+                        <div class="form-group">
+                            <label for="transferDescription">Description</label>
+                            <input type="text" id="transferDescription" placeholder="Optional description">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Transfer</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Deposit Page -->
+            <div class="page" id="deposit-page">
+                <h1>Deposit Money</h1>
+                <div class="form-card">
+                    <form id="depositForm">
+                        <div class="form-group">
+                            <label for="depositAccount">Account</label>
+                            <select id="depositAccount" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="depositAmount">Amount</label>
+                            <input type="number" id="depositAmount" required min="0.01" step="0.01" placeholder="Enter amount">
+                        </div>
+                        <div class="form-group">
+                            <label for="depositDescription">Description</label>
+                            <input type="text" id="depositDescription" placeholder="Optional description">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Deposit</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Withdraw Page -->
+            <div class="page" id="withdraw-page">
+                <h1>Withdraw Money</h1>
+                <div class="form-card">
+                    <form id="withdrawForm">
+                        <div class="form-group">
+                            <label for="withdrawAccount">Account</label>
+                            <select id="withdrawAccount" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawAmount">Amount</label>
+                            <input type="number" id="withdrawAmount" required min="0.01" step="0.01" placeholder="Enter amount">
+                        </div>
+                        <div class="form-group">
+                            <label for="withdrawDescription">Description</label>
+                            <input type="text" id="withdrawDescription" placeholder="Optional description">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Withdraw</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page" id="profile-page">
+                <h1>My Profile</h1>
+                <div class="form-card">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <div class="avatar-circle" id="avatarCircle"></div>
+                        </div>
+                        <div class="profile-details">
+                            <h2 id="profileName"></h2>
+                            <p id="profileEmail"></p>
+                        </div>
+                    </div>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label for="profileNameInput">Full Name</label>
+                            <input type="text" id="profileNameInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profileEmailInput">Email</label>
+                            <input type="email" id="profileEmailInput" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="profilePassword">New Password (leave blank to keep current)</label>
+                            <input type="password" id="profilePassword" minlength="6">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Account Modal -->
+    <div class="modal" id="createAccountModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create New Account</h2>
+            <form id="createAccountForm">
+                <div class="form-group">
+                    <label for="newAccountType">Account Type</label>
+                    <select id="newAccountType" required>
+                        <option value="savings">Savings Account</option>
+                        <option value="current">Current Account</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="initialDeposit">Initial Deposit</label>
+                    <input type="number" id="initialDeposit" required min="0" step="0.01" placeholder="Enter initial deposit">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="message" id="dashboardMessage"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
